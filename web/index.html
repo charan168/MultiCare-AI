@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-mode="api">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MultiCare AI · Prediction lab</title>
+<link rel="stylesheet" href="web/style.css">
+<header><strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#116759"/><path d="M4 19h7l4-10 6 18 4-8h7" fill="none" stroke="#bcf6c8" stroke-width="3" stroke-linejoin="round"/></svg>MultiCare AI</strong>
+<a href="https://github.com/charan168/MultiCare-AI">View on GitHub ↗</a></header>
+<main>
+<small>RANDOM FOREST &nbsp; / &nbsp; INTERACTIVE LAB</small>
+<h1>Explore a prediction</h1>
+<p>Change a sample and compare the model’s output with the original result.</p>
+<nav aria-label="Dataset"><button value="diabetes">Diabetes</button><button value="heart">Heart disease</button><button value="kidney_disease">Kidney disease</button></nav>
+<div class="grid">
+<form><section><div class="line"><h2>Sample inputs</h2><button type="reset">Reset values</button></div>
+<select id="sample" aria-label="Choose sample"></select>
+<div id="fields"></div>
+<button id="run" disabled>Run prediction &nbsp; →</button></section></form>
+<aside>
+<section id="result" aria-live="polite"><small>MODEL OUTPUT</small><h2 id="output">Loading…</h2>
+<p id="detail"></p><div id="bar"><i></i></div><span id="score"></span></section>
+<section><h2>Test performance</h2><div id="metrics"></div>
+<details><summary>See classification errors</summary><div id="errors"></div></details></section>
+<p id="mode"></p>
+</aside>
+</div>
+<footer>Educational use only. Use fictional data. Class 1 represents the positive dataset label. These models have no clinical validation. Never use results to make health decisions.</footer>
+</main><script type="module" src="web/app.mjs"></script></html>

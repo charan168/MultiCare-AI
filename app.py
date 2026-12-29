@@ -1,23 +1,12 @@
+import os
+import requests
+from labels import labels
 import pandas as pd
 import streamlit as st
 
 from model import DATASETS, train
 
 st.set_page_config(page_title="MultiCare AI · Model lab", page_icon="🔬")
-labels = dict(
-    BloodPressure="Blood pressure", SkinThickness="Skin thickness",
-    DiabetesPedigreeFunction="Diabetes pedigree function", cp="Chest pain code",
-    trestbps="Resting blood pressure", chol="Cholesterol", fbs="Fasting sugar flag",
-    restecg="Resting ECG code", thalach="Maximum heart rate", exang="Exercise angina flag",
-    oldpeak="ST depression", slope="ST slope code", ca="Vessel code", thal="Thal code",
-    bp="Blood pressure", sg="Specific gravity", al="Albumin grade", su="Sugar grade",
-    rbc="Red blood cells", pc="Pus cells", pcc="Pus cell clumps", ba="Bacteria",
-    bgr="Random blood glucose", bu="Blood urea", sc="Serum creatinine", sod="Sodium",
-    pot="Potassium", hemo="Haemoglobin", pcv="Packed cell volume", wc="White cell count",
-    rc="Red cell count", htn="Hypertension", dm="Diabetes mellitus",
-    cad="Coronary artery disease", appet="Appetite", pe="Pedal edema", ane="Anemia",
-    sex="Sex code",
-)
 
 st.caption("MULTICARE AI   /   MACHINE LEARNING LAB")
 st.title("Explore a prediction")
@@ -69,7 +58,17 @@ with lab:
         st.warning("Complete every field to run the classifier.")
         st.stop()
     if st.button("Run prediction", type="primary", use_container_width=True):
-        prediction = model.predict(pd.DataFrame([values]))[0]
+        url = os.getenv("MULTICARE_API")
+        if url:
+            try:
+                response = requests.post(f"{url.rstrip('/')}/api/v1/{DATASETS[name]}/predict", json=values, timeout=12)
+                response.raise_for_status()
+                prediction = response.json()["prediction"]
+            except (requests.RequestException, KeyError, ValueError):
+                st.error("Prediction API unavailable. Check the service and retry.")
+                st.stop()
+        else:
+            prediction = model.predict(pd.DataFrame([values]))[0]
         st.subheader(f"Predicted class · {prediction}")
         if all(values[k] == row[k] for k in values):
             st.write(f"Recorded class for this sample · {test_y.loc[row.name]}")

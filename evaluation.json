@@ -1,0 +1,188 @@
+{
+  "Diabetes": {
+    "audit": {
+      "rows": 768,
+      "duplicates": 0,
+      "missing": 652,
+      "flagged": 652
+    },
+    "selected": {
+      "randomforestclassifier__max_features": "sqrt",
+      "randomforestclassifier__min_samples_leaf": 7
+    },
+    "candidates": [
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 1
+        },
+        "mean": 0.727928,
+        "std": 0.030318
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 3
+        },
+        "mean": 0.755129,
+        "std": 0.018866
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 7
+        },
+        "mean": 0.766896,
+        "std": 0.01675
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 1
+        },
+        "mean": 0.735253,
+        "std": 0.029949
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 3
+        },
+        "mean": 0.740771,
+        "std": 0.019993
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 7
+        },
+        "mean": 0.758725,
+        "std": 0.012994
+      }
+    ]
+  },
+  "Heart disease": {
+    "audit": {
+      "rows": 303,
+      "duplicates": 1,
+      "missing": 0,
+      "flagged": 0
+    },
+    "selected": {
+      "randomforestclassifier__max_features": "sqrt",
+      "randomforestclassifier__min_samples_leaf": 7
+    },
+    "candidates": [
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 1
+        },
+        "mean": 0.832038,
+        "std": 0.069719
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 3
+        },
+        "mean": 0.832038,
+        "std": 0.069719
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 7
+        },
+        "mean": 0.836584,
+        "std": 0.075337
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 1
+        },
+        "mean": 0.812108,
+        "std": 0.068919
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 3
+        },
+        "mean": 0.811409,
+        "std": 0.075802
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 7
+        },
+        "mean": 0.819801,
+        "std": 0.076981
+      }
+    ]
+  },
+  "Kidney disease": {
+    "audit": {
+      "rows": 400,
+      "duplicates": 0,
+      "missing": 1012,
+      "flagged": 3
+    },
+    "selected": {
+      "randomforestclassifier__max_features": "sqrt",
+      "randomforestclassifier__min_samples_leaf": 1
+    },
+    "candidates": [
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 1
+        },
+        "mean": 0.986667,
+        "std": 0.012748
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 3
+        },
+        "mean": 0.9825,
+        "std": 0.017159
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": "sqrt",
+          "randomforestclassifier__min_samples_leaf": 7
+        },
+        "mean": 0.97,
+        "std": 0.012191
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 1
+        },
+        "mean": 0.98,
+        "std": 0.019965
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 3
+        },
+        "mean": 0.968333,
+        "std": 0.011961
+      },
+      {
+        "params": {
+          "randomforestclassifier__max_features": 0.6,
+          "randomforestclassifier__min_samples_leaf": 7
+        },
+        "mean": 0.946667,
+        "std": 0.021473
+      }
+    ]
+  }
+}

@@ -13,3 +13,28 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest
+      - run: docker build -t multicare .
+      - name: Smoke test container
+        run: |
+          docker run -d -p 8000:8000 multicare
+          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS localhost:8000/health
+          curl -fsS localhost:8000/api/v1/heart | jq '.samples[0]' | curl -fsS -H 'Content-Type: application/json' -d @- localhost:8000/api/v1/heart/predict | jq -e '.prediction != null'
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: python export.py
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

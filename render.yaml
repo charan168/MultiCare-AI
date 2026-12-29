@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: multicare-ai-charan168
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

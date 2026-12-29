@@ -1,0 +1,281 @@
+{
+  "Diabetes": [
+    {
+      "kind": "logistic",
+      "value": 10,
+      "accuracy": 0.784486,
+      "balanced_accuracy": 0.736555,
+      "recall": 0.57811
+    },
+    {
+      "kind": "logistic",
+      "value": 1,
+      "accuracy": 0.782865,
+      "balanced_accuracy": 0.734229,
+      "recall": 0.573459
+    },
+    {
+      "kind": "logistic",
+      "value": 0.1,
+      "accuracy": 0.780683,
+      "balanced_accuracy": 0.730375,
+      "recall": 0.564083
+    },
+    {
+      "kind": "extra",
+      "value": 3,
+      "accuracy": 0.769848,
+      "balanced_accuracy": 0.705834,
+      "recall": 0.494168
+    },
+    {
+      "kind": "logistic",
+      "value": 0.01,
+      "accuracy": 0.76927,
+      "balanced_accuracy": 0.70242,
+      "recall": 0.481506
+    },
+    {
+      "kind": "baseline",
+      "value": 7,
+      "accuracy": 0.766045,
+      "balanced_accuracy": 0.756385,
+      "recall": 0.724437
+    },
+    {
+      "kind": "extra",
+      "value": 7,
+      "accuracy": 0.766027,
+      "balanced_accuracy": 0.681827,
+      "recall": 0.403654
+    },
+    {
+      "kind": "rbf",
+      "value": 1,
+      "accuracy": 0.76333,
+      "balanced_accuracy": 0.716361,
+      "recall": 0.561056
+    },
+    {
+      "kind": "forest",
+      "value": 7,
+      "accuracy": 0.762815,
+      "balanced_accuracy": 0.715963,
+      "recall": 0.561093
+    },
+    {
+      "kind": "forest",
+      "value": 3,
+      "accuracy": 0.760634,
+      "balanced_accuracy": 0.718259,
+      "recall": 0.578184
+    },
+    {
+      "kind": "extra",
+      "value": 1,
+      "accuracy": 0.759536,
+      "balanced_accuracy": 0.715274,
+      "recall": 0.568882
+    },
+    {
+      "kind": "forest",
+      "value": 1,
+      "accuracy": 0.755755,
+      "balanced_accuracy": 0.715603,
+      "recall": 0.582872
+    },
+    {
+      "kind": "rbf",
+      "value": 0.1,
+      "accuracy": 0.75464,
+      "balanced_accuracy": 0.674567,
+      "recall": 0.409967
+    },
+    {
+      "kind": "rbf",
+      "value": 3,
+      "accuracy": 0.754089,
+      "balanced_accuracy": 0.710013,
+      "recall": 0.564193
+    },
+    {
+      "kind": "rbf",
+      "value": 10,
+      "accuracy": 0.733422,
+      "balanced_accuracy": 0.693748,
+      "recall": 0.562495
+    }
+  ],
+  "Heart disease": [
+    {
+      "kind": "forest",
+      "value": 7,
+      "accuracy": 0.852069,
+      "balanced_accuracy": 0.848938,
+      "recall": 0.885755
+    },
+    {
+      "kind": "logistic",
+      "value": 0.01,
+      "accuracy": 0.847902,
+      "balanced_accuracy": 0.844531,
+      "recall": 0.883001
+    },
+    {
+      "kind": "extra",
+      "value": 3,
+      "accuracy": 0.845153,
+      "balanced_accuracy": 0.842761,
+      "recall": 0.87037
+    },
+    {
+      "kind": "extra",
+      "value": 7,
+      "accuracy": 0.845153,
+      "balanced_accuracy": 0.842761,
+      "recall": 0.87037
+    },
+    {
+      "kind": "logistic",
+      "value": 0.1,
+      "accuracy": 0.842432,
+      "balanced_accuracy": 0.839498,
+      "recall": 0.872934
+    },
+    {
+      "kind": "forest",
+      "value": 3,
+      "accuracy": 0.842404,
+      "balanced_accuracy": 0.840525,
+      "recall": 0.862868
+    },
+    {
+      "kind": "extra",
+      "value": 1,
+      "accuracy": 0.838039,
+      "balanced_accuracy": 0.835695,
+      "recall": 0.862298
+    },
+    {
+      "kind": "logistic",
+      "value": 1,
+      "accuracy": 0.836933,
+      "balanced_accuracy": 0.833718,
+      "recall": 0.870465
+    },
+    {
+      "kind": "baseline",
+      "value": 7,
+      "accuracy": 0.835516,
+      "balanced_accuracy": 0.834443,
+      "recall": 0.847673
+    },
+    {
+      "kind": "logistic",
+      "value": 10,
+      "accuracy": 0.831378,
+      "balanced_accuracy": 0.828123,
+      "recall": 0.865337
+    },
+    {
+      "kind": "rbf",
+      "value": 0.1,
+      "accuracy": 0.829875,
+      "balanced_accuracy": 0.825628,
+      "recall": 0.875499
+    },
+    {
+      "kind": "forest",
+      "value": 1,
+      "accuracy": 0.828486,
+      "balanced_accuracy": 0.826444,
+      "recall": 0.849858
+    },
+    {
+      "kind": "rbf",
+      "value": 1,
+      "accuracy": 0.828486,
+      "balanced_accuracy": 0.825183,
+      "recall": 0.862488
+    },
+    {
+      "kind": "rbf",
+      "value": 3,
+      "accuracy": 0.825794,
+      "balanced_accuracy": 0.823927,
+      "recall": 0.844824
+    },
+    {
+      "kind": "rbf",
+      "value": 10,
+      "accuracy": 0.820295,
+      "balanced_accuracy": 0.819921,
+      "recall": 0.824691
+    }
+  ],
+  "Diabetes with missing indicators": [
+    {
+      "kind": "extra",
+      "value": 3,
+      "accuracy": 0.763335,
+      "balanced_accuracy": 0.70008,
+      "recall": 0.490993
+    },
+    {
+      "kind": "baseline",
+      "value": 7,
+      "accuracy": 0.76333,
+      "balanced_accuracy": 0.755037,
+      "recall": 0.727575
+    },
+    {
+      "kind": "baseline",
+      "value": 12,
+      "accuracy": 0.76333,
+      "balanced_accuracy": 0.757566,
+      "recall": 0.738464
+    },
+    {
+      "kind": "forest",
+      "value": 7,
+      "accuracy": 0.762255,
+      "balanced_accuracy": 0.712264,
+      "recall": 0.547028
+    },
+    {
+      "kind": "baseline",
+      "value": 3,
+      "accuracy": 0.76062,
+      "balanced_accuracy": 0.737371,
+      "recall": 0.660576
+    },
+    {
+      "kind": "forest",
+      "value": 3,
+      "accuracy": 0.758474,
+      "balanced_accuracy": 0.713044,
+      "recall": 0.562754
+    },
+    {
+      "kind": "forest",
+      "value": 12,
+      "accuracy": 0.757919,
+      "balanced_accuracy": 0.701328,
+      "recall": 0.514323
+    },
+    {
+      "kind": "extra",
+      "value": 7,
+      "accuracy": 0.756795,
+      "balanced_accuracy": 0.670046,
+      "recall": 0.383426
+    },
+    {
+      "kind": "extra",
+      "value": 12,
+      "accuracy": 0.723151,
+      "balanced_accuracy": 0.613406,
+      "recall": 0.250978
+    }
+  ]
+}

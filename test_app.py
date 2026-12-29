@@ -29,3 +29,10 @@ class LabTests(unittest.TestCase):
             self.assertFalse(app.exception)
             app.button[0].click().run()
             self.assertTrue(any("Predicted class" in s.value for s in app.subheader))
+
+    def test_heart_classifier(self):
+        model, x, test, y, _, matrix = train("Heart disease")
+        self.assertIsNone(model.steps[-1][1].class_weight)
+        self.assertEqual((len(x), len(test)), (241, 61))
+        self.assertGreaterEqual(matrix.trace(), 48)
+        self.assertLessEqual(matrix[1, 0], 4)

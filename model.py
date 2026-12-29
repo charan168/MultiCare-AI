@@ -37,7 +37,7 @@ def load(name, audit=None):
     return frame.iloc[:, :-1], frame.iloc[:, -1]
 
 
-def train(name, tune=False):
+def split(name):
     x, y = load(name)
     train_x, test_x, train_y, test_y = train_test_split(
         x, y, test_size=0.2, stratify=y, random_state=42
@@ -49,6 +49,11 @@ def train(name, tune=False):
         ("category", make_pipeline(SimpleImputer(strategy="most_frequent"),
                                    OneHotEncoder(handle_unknown="ignore")), cats),
     ])
+    return train_x, test_x, train_y, test_y, cats, prep
+
+
+def train(name, tune=False):
+    train_x, test_x, train_y, test_y, cats, prep = split(name)
     model = make_pipeline(prep, RandomForestClassifier(
         n_estimators=200, min_samples_leaf=3, class_weight="balanced", random_state=42
     ))
@@ -61,6 +66,11 @@ def train(name, tune=False):
         search.fit(train_x, train_y)
         return search
     model.set_params(**settings()[name])
+    if name == "Heart disease":
+        # Repeated training-fold accuracy favored natural class frequencies.
+        model.set_params(randomforestclassifier__class_weight=None,
+                         randomforestclassifier__min_samples_leaf=7,
+                         randomforestclassifier__max_features="sqrt")
     model.fit(train_x, train_y)
     matrix = confusion_matrix(test_y, model.predict(test_x), labels=[0, 1])
     return model, train_x, test_x, test_y, cats, matrix

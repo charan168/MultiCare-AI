@@ -8,22 +8,30 @@ Explore three Random Forest classifiers using diabetes, heart disease and kidney
 
 ## Results
 
-The table records the macOS run. The deployed Linux service refits the same seeded pipeline and classified one additional diabetes positive correctly (114/154 correct, 74.0% accuracy, 60.9% precision, 72.2% recall, 25 false positives and 15 false negatives). Heart and kidney confusion matrices matched. Check the running model’s matrix for the exact results in each environment.
+The table records the macOS run. The deployed Linux service refits the same seeded pipeline and classified one additional diabetes positive correctly (114/154 correct, 74.0% accuracy, 60.9% precision, 72.2% recall, 25 false positives and 15 false negatives). Platform differences can affect fitted trees. Check the running model’s matrix for the exact results in each environment.
 
 | Dataset | Train / test | CV balanced accuracy | Test accuracy | Precision | Recall | FP / FN |
 |---|---:|---:|---:|---:|---:|---:|
 | Diabetes | 614 / 154 | 76.7% | 73.4% | 60.3% | 70.4% | 25 / 16 |
-| Heart disease | 241 / 61 | 83.7% | 77.0% | 75.7% | 84.8% | 9 / 5 |
+| Heart disease | 241 / 61 | 84.9% | 78.7% | 76.3% | 87.9% | 9 / 4 |
 | Kidney disease | 320 / 80 | 98.7% | 100% | 100% | 100% | 0 / 0 |
 
-The earlier fixed configuration scored 75.3%, 78.7% and 98.8% on the same test records. Tuning reduced accuracy on the first two datasets. For diabetes it also caught one additional positive and produced four more false positives. The kidney result covers just 80 examples. None of these figures establish performance on new populations.
+### Accuracy experiments
+
+Run `python benchmark.py` to reproduce the [training-fold comparison](benchmark.json). Each candidate uses the same three repetitions of five stratified folds, fitting preprocessing separately inside each fold. The table above uses repeated CV for heart disease and the original five-fold search for diabetes and kidney disease. The existing 20% test records have been reviewed across revisions, so these comparisons need confirmation on independent data.
+
+- **Heart disease.** Removing class weights increased mean validation accuracy from 83.6% to 85.2%. On the reused test split, correct predictions increased from 47 to 48 out of 61. One fewer positive was missed. This small difference may reflect sampling variation.
+- **Diabetes.** Logistic regression led on mean validation accuracy (78.4%) but recall fell from 72.4% to 57.8%. It correctly classified only 109 of 154 test records and missed 27 positives. Nine additional configurations with missing-value indicators failed to improve validation accuracy over the existing forest. The deployed model stays unchanged.
+- **Kidney disease.** The result covers just 80 examples. No changes were made to this model.
+
+In the benchmark, baseline means class-balanced Random Forest, forest means unweighted Random Forest, extra means Extra Trees, and rbf means a radial-basis SVM. Value is minimum leaf size for trees and C for logistic regression and SVM. The benchmark records model comparisons without automatically promoting a winner.
 
 ### Reproduce the experiment
 
 1. Start with the three CSVs in `dataset/`. Trim whitespace, normalize missing tokens, remove the kidney ID and map ckd to 1 and notckd to 0. Preserve diabetes Outcome and heart target codes. Verify code meanings, units, provenance and licenses before reuse.
 2. Treat zero glucose, blood pressure, skin thickness, insulin and BMI as missing in the diabetes dataset. This flags 652 entries. Kidney cleanup recognizes 3 additional missing entries, bringing its total to 1,012. Remove one duplicate heart record. These are counts of edits, not an estimate of noise reduction.
 3. Split 80/20 with stratification and seed 42. Fit numeric median imputation, categorical mode imputation and one-hot encoding inside each training fold. Compare three minimum leaf sizes and two feature sampling settings for 200 balanced trees. Select by mean balanced accuracy over five stratified training folds. CV scores reflect model selection.
-4. Run `python evaluate.py` to regenerate the [audit and search results](evaluation.json). Restart services and run tests after changes. Each service fits the selected configuration from the CSVs on first use. Historical notebooks and pickle files are unused.
+4. Run `python evaluate.py` to regenerate the [original balanced-forest audit and search results](evaluation.json). Restart services and run tests after changes. The heart configuration in `model.py` overrides the original search following the accuracy experiment. Each service fits the selected configuration from the CSVs on first use. Historical notebooks and pickle files are unused.
 
 ## Run locally
 

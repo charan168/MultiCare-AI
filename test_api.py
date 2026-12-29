@@ -28,6 +28,8 @@ class ApiTests(unittest.TestCase):
                 response = self.client.post(path + "/predict", json=row)
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json["prediction"], expected["prediction"])
+                self.assertEqual(response.json["bins"], expected["bins"])
+                self.assertEqual(sum(expected["bins"]), 200)
                 self.assertAlmostEqual(response.json["score"], expected["score"], places=12)
 
     def test_validation(self):

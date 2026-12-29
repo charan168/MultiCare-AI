@@ -44,4 +44,9 @@ def classify(slug, data):
         if not valid:
             raise ValueError(f"Invalid field: {key}")
     score = float(model.predict_proba(pd.DataFrame([data], columns=list(fields)))[0, 1])
-    return dict(prediction=int(score > 0.5), score=score)
+    features = model[0].transform(pd.DataFrame([data], columns=list(fields)))
+    bins = [0] * 10
+    for tree in model[-1].estimators_:
+        value = tree.predict_proba(features)[0, 1]
+        bins[min(9, int(value * 10))] += 1
+    return dict(prediction=int(score > 0.5), score=score, bins=bins)

@@ -1,10 +1,33 @@
-# MultiCare AI
+# MultiCare AI · Random Forest prediction lab
 
-[**Open the interactive demo**](https://charan168.github.io/MultiCare-AI/) · [Flask web app](https://multicare-ai-charan168.onrender.com/) · [Validation results](evaluation.json) · [CI and deployment](https://github.com/charan168/MultiCare-AI/actions)
+[**Open the interactive demo**](https://charan168.github.io/MultiCare-AI/) · [Flask web app](https://multicare-ai-charan168.onrender.com/) · [Compare models](https://charan168.github.io/MultiCare-AI/#compare) · [CI and deployment](https://github.com/charan168/MultiCare-AI/actions)
 
 Explore three Random Forest classifiers using diabetes, heart disease and kidney disease records. Pick a sample, run a prediction, change a field and compare. The browser demo performs inference locally. Flask serves the same interface with a JSON API. Streamlit provides a second interface for exploring the full set of complete test records.
 
 **Educational use only.** Use fictional inputs. These models lack independent clinical validation. Scores are uncalibrated class 1 estimates and cannot diagnose or rule out disease.
+
+![Diabetes prediction with a distribution of scores from 200 trees](docs/screenshots/forest.png)
+
+## A two-minute demo
+
+1. Open **Prediction lab**, select **Diabetes** and run Sample 01. The chart groups 200 trees by their class 1 scores. A bar on the left counts trees assigning a low score.
+2. Change glucose from 68 to 160 and run again. Look at how the distribution moves. This is a sensitivity experiment on one fictional edit. It does not establish cause and effect. Reset to restore the recorded sample.
+3. Open **Compare models** and select the heart survey. Switch between the default and balanced cutoffs. Watch the bottom row of each confusion matrix. It shows how many positive answers the classifier missed and found.
+4. Explain the baseline. On these survey responses, predicting negative every time gives 93.71% accuracy and zero recall. Which errors matter depends on the use case.
+
+![Random Forest and gradient boosting on the same 2024 survey records](docs/screenshots/comparison.png)
+
+## Engineering decisions
+
+| Question | Implementation |
+|---|---|
+| Why Random Forest? | Trees can learn nonlinear splits and interactions in mixed tabular data. Training on bootstrap samples with random feature subsets makes the trees less alike. Averaging reduces sensitivity to any one tree. |
+| How is a class chosen? | Each tree returns a fraction of class 1 training weight at the reached leaf. The lab averages 200 scores and returns class 1 above 0.5. The histogram shows disagreement, not a confidence interval. |
+| How is leakage controlled? | The split precedes fitting. Within cross-validation, each training fold learns its own medians, modes and category mappings. |
+| How do both apps agree? | [Flask](api.py) calls the scikit-learn pipeline. The [exporter](export.py) writes feature mappings and tree nodes for [JavaScript](web/forest.mjs). [Parity tests](test_api.py) check the class, score and histogram on 30 complete examples. |
+| What would improve confidence? | Freeze the model and test it on an independent cohort with matching features and labels. Measure subgroup errors and calibration before considering any real-world use. |
+
+The screenshots use a local macOS build. To refresh them with Chrome installed, install Playwright in the development environment, run `python export.py`, then `python docs/screenshots.py`. That script also checks both thresholds and the mobile layout.
 
 ## Prediction lab results
 
@@ -38,6 +61,19 @@ In the benchmark, baseline means class-balanced Random Forest, forest means unwe
 [Interactive comparison](https://charan168.github.io/MultiCare-AI/web/study.html) · [Metrics and confusion matrices](web/survey.json)
 
 We used the CDC Behavioral Risk Factor Surveillance System public-use ASCII files from [2023](https://www.cdc.gov/brfss/annual_data/annual_2023.html) (433,323 responses) and [2024](https://www.cdc.gov/brfss/annual_data/annual_2024.html) (457,670 responses). These records support a separate survey experiment. The lab uses different features and labels, so the survey results cannot substitute for the lab’s accuracy.
+
+The [comparison view](https://charan168.github.io/MultiCare-AI/#compare) evaluates a separate 100-tree Random Forest (depth capped at 10, minimum 30 records per leaf) and histogram gradient boosting on identical respondents. It displays aggregate results only. The lab’s three 200-tree classifiers are unchanged.
+
+**Random Forest at the validation-selected balanced cutoff**
+
+| Survey outcome | Accuracy | Precision | Recall | Balanced accuracy |
+|---|---:|---:|---:|---:|
+| Diabetes | 69.25% | 29.80% | 78.56% | 73.09% |
+| Angina or coronary heart disease | 71.42% | 15.80% | 81.82% | 76.27% |
+
+For the heart survey the forest found 23,328 positives, 1,071 more than boosting. It also flagged 17,344 more negative responses incorrectly. The higher recall comes at a measurable cost.
+
+**Gradient boosting**
 
 | 2024 survey target | Test records | Always negative | Default accuracy | Default recall | Balanced cutoff accuracy | Balanced cutoff recall |
 |---|---:|---:|---:|---:|---:|---:|
@@ -78,7 +114,7 @@ curl -sS http://localhost:8000/api/v1/diabetes/predict \
   -d '{"Pregnancies":2,"Glucose":112,"BloodPressure":72,"SkinThickness":28,"Insulin":88,"BMI":29.1,"DiabetesPedigreeFunction":0.45,"Age":36}'
 ```
 
-The response includes prediction (0 or 1) and score. GET `/health` checks process availability. GET `/metrics` reports per-process request count, errors and cumulative prediction latency in milliseconds. Counters reset on restart. Application logs record status and duration without submitted values. Avoid sending patient information. The demo API has no authentication or rate limiting.
+The response includes prediction (0 or 1), score and bins (ten counts totaling 200). GET `/health` checks process availability. GET `/metrics` reports per-process request count, errors and cumulative prediction latency in milliseconds. Counters reset on restart. Application logs record status and duration without submitted values. Avoid sending patient information. The demo API has no authentication or rate limiting.
 
 ## Deployment
 

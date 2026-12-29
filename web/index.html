@@ -7,9 +7,10 @@
 <header><strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#116759"/><path d="M4 19h7l4-10 6 18 4-8h7" fill="none" stroke="#bcf6c8" stroke-width="3" stroke-linejoin="round"/></svg>MultiCare AI</strong>
 <a href="https://github.com/charan168/MultiCare-AI">View on GitHub ↗</a></header>
 <main>
-<small>RANDOM FOREST &nbsp; / &nbsp; INTERACTIVE LAB</small>
+<div class="switch"><button id="labTab" aria-pressed="true">Prediction lab</button><button id="compareTab" aria-pressed="false">Compare models</button></div>
+<div id="lab">
 <h1>Explore a prediction</h1>
-<p>Change a sample and compare the model’s output with the original result.</p>
+<p>Edit a sample to see how 200 decision trees produce one Random Forest score.</p>
 <nav aria-label="Dataset"><button value="diabetes">Diabetes</button><button value="heart">Heart disease</button><button value="kidney_disease">Kidney disease</button></nav>
 <div class="grid">
 <form><section><div class="line"><h2>Sample inputs</h2><button type="reset">Reset values</button></div>
@@ -18,12 +19,26 @@
 <button id="run" disabled>Run prediction &nbsp; →</button></section></form>
 <aside>
 <section id="result" aria-live="polite"><small>MODEL OUTPUT</small><h2 id="output">Loading…</h2>
-<p id="detail"></p><div id="bar"><i></i></div><span id="score"></span></section>
+<p id="detail"></p><div id="bar"><i></i></div><span id="score"></span>
+<div id="distribution" hidden><div id="bins"></div><div class="line"><span>0% score</span><span>100% score</span></div>
+<p>Each bar counts trees in a 10-point score range. The forest averages all 200 scores.</p></div></section>
 <section><h2>Test performance</h2><div id="metrics"></div>
 <details><summary>See classification errors</summary><div id="errors"></div></details></section>
 <p id="mode"></p>
-<a href="web/study.html">Compare CDC survey results →</a>
+
 </aside>
+</div>
+</div>
+<div id="comparison" hidden>
+<h1>Compare models</h1>
+<p>Both models used the same CDC survey responses. They predict reported diagnoses, a different task from the lab.</p>
+<div class="controls">
+<label>2024 survey outcome<select id="target"><option value="CVDCRHD4">Angina or coronary heart disease</option><option value="DIABETE4">Diabetes</option></select></label>
+<label>Decision threshold<select id="cut"><option value="balanced">Balance recall and specificity</option><option value="default">Default (0.5)</option></select></label>
+</div>
+<p id="baseline"></p>
+<div id="cards" aria-live="polite"></div>
+<p><a href="web/study.html">Explore the gradient boosting study →</a></p>
 </div>
 <footer>Educational use only. Use fictional data. Class 1 represents the positive dataset label. These models have no clinical validation. Never use results to make health decisions.</footer>
 </main><script type="module" src="web/app.mjs"></script></html>

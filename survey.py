@@ -7,7 +7,7 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 import requests
-from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.metrics import confusion_matrix, roc_auc_score, roc_curve
 from sklearn.model_selection import train_test_split
 
@@ -84,7 +84,18 @@ def evaluate(train, test, target):
         candidates.append((roc_auc_score(d, score), leaves, thresholds[np.argmax(tpr-fpr)], model))
     auc, leaves, threshold, model = max(candidates, key=lambda item: item[0])
     scores = model.predict_proba(xt)[:, 1]
-    return dict(fit=len(a), validation=len(b), test=len(yt), positives=int(yt.sum()),
+    # Compare the two estimators on identical rows and thresholds selected
+    # by the same validation criterion. Never tune on the later year.
+    forest = RandomForestClassifier(n_estimators=100, max_depth=10, min_samples_leaf=30,
+                                    random_state=42, n_jobs=3).fit(a, c)
+    validation = forest.predict_proba(b)[:, 1]
+    fpr, tpr, cutoffs = roc_curve(d, validation)
+    cutoff = cutoffs[np.argmax(tpr - fpr)]
+    predictions = forest.predict_proba(xt)[:, 1]
+    rf = dict(default=metrics(yt, predictions, .5), balanced=metrics(yt, predictions, cutoff),
+              validation_auc=float(roc_auc_score(d, validation)),
+              test_auc=float(roc_auc_score(yt, predictions)))
+    return dict(forest=rf, fit=len(a), validation=len(b), test=len(yt), positives=int(yt.sum()),
                 leaves=leaves, validation_auc=float(auc), test_auc=float(roc_auc_score(yt, scores)),
                 always_negative=float(1-yt.mean()), default=metrics(yt, scores, .5),
                 balanced=metrics(yt, scores, threshold))

@@ -18,8 +18,8 @@ class SurveyTest(unittest.TestCase):
         self.assertEqual(set(data), {"CVDCRHD4", "DIABETE4"})
         for row in data.values():
             self.assertGreater(row["test"], 400000)
-            for mode in ("default", "balanced"):
-                result = row[mode]
+            for result in (model[mode] for model in (row, row["forest"])
+                           for mode in ("default", "balanced")):
                 (tn, fp), (fn, tp) = result["matrix"]
                 self.assertEqual(tn + fp + fn + tp, row["test"])
                 self.assertEqual(fn + tp, row["positives"])

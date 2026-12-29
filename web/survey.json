@@ -1,0 +1,94 @@
+{
+  "DIABETE4": {
+    "fit": 334793,
+    "validation": 83699,
+    "test": 441934,
+    "positives": 65809,
+    "leaves": 31,
+    "validation_auc": 0.8104947789842505,
+    "test_auc": 0.8091470124871326,
+    "always_negative": 0.8510886240931904,
+    "default": {
+      "threshold": 0.5,
+      "accuracy": 0.8566663800476995,
+      "recall": 0.12914646932790347,
+      "specificity": 0.9839574609504819,
+      "precision": 0.5848069909860318,
+      "balanced_accuracy": 0.5565519651391927,
+      "matrix": [
+        [
+          370091,
+          6034
+        ],
+        [
+          57310,
+          8499
+        ]
+      ]
+    },
+    "balanced": {
+      "threshold": 0.14325275217142047,
+      "accuracy": 0.7003443953169478,
+      "recall": 0.7824613654667295,
+      "specificity": 0.6859767364572947,
+      "precision": 0.30360543616049057,
+      "balanced_accuracy": 0.7342190509620121,
+      "matrix": [
+        [
+          258013,
+          118112
+        ],
+        [
+          14316,
+          51493
+        ]
+      ]
+    }
+  },
+  "CVDCRHD4": {
+    "fit": 343273,
+    "validation": 85819,
+    "test": 453092,
+    "positives": 28511,
+    "leaves": 7,
+    "validation_auc": 0.8477565978622759,
+    "test_auc": 0.8428853789031587,
+    "always_negative": 0.9370745897080505,
+    "default": {
+      "threshold": 0.5,
+      "accuracy": 0.937421097702012,
+      "recall": 0.01939602258777314,
+      "specificity": 0.9990673157772015,
+      "precision": 0.5827186512118019,
+      "balanced_accuracy": 0.5092316691824873,
+      "matrix": [
+        [
+          424185,
+          396
+        ],
+        [
+          27958,
+          553
+        ]
+      ]
+    },
+    "balanced": {
+      "threshold": 0.06165658935933815,
+      "accuracy": 0.7501412516663283,
+      "recall": 0.7806460664305005,
+      "specificity": 0.7480928256328003,
+      "precision": 0.17225180323808933,
+      "balanced_accuracy": 0.7643694460316504,
+      "matrix": [
+        [
+          317626,
+          106955
+        ],
+        [
+          6254,
+          22257
+        ]
+      ]
+    }
+  }
+}

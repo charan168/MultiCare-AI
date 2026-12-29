@@ -6,7 +6,7 @@ Explore three Random Forest classifiers using diabetes, heart disease and kidney
 
 **Educational use only.** Use fictional inputs. These models lack independent clinical validation. Scores are uncalibrated class 1 estimates and cannot diagnose or rule out disease.
 
-## Results
+## Prediction lab results
 
 The table records the macOS run. The deployed Linux service refits the same seeded pipeline and classified one additional diabetes positive correctly (114/154 correct, 74.0% accuracy, 60.9% precision, 72.2% recall, 25 false positives and 15 false negatives). Platform differences can affect fitted trees. Check the running model’s matrix for the exact results in each environment.
 
@@ -32,6 +32,25 @@ In the benchmark, baseline means class-balanced Random Forest, forest means unwe
 2. Treat zero glucose, blood pressure, skin thickness, insulin and BMI as missing in the diabetes dataset. This flags 652 entries. Kidney cleanup recognizes 3 additional missing entries, bringing its total to 1,012. Remove one duplicate heart record. These are counts of edits, not an estimate of noise reduction.
 3. Split 80/20 with stratification and seed 42. Fit numeric median imputation, categorical mode imputation and one-hot encoding inside each training fold. Compare three minimum leaf sizes and two feature sampling settings for 200 balanced trees. Select by mean balanced accuracy over five stratified training folds. CV scores reflect model selection.
 4. Run `python evaluate.py` to regenerate the [original balanced-forest audit and search results](evaluation.json). Restart services and run tests after changes. The heart configuration in `model.py` overrides the original search following the accuracy experiment. Each service fits the selected configuration from the CSVs on first use. Historical notebooks and pickle files are unused.
+
+## Larger datasets and out-of-year evaluation
+
+[Interactive comparison](https://charan168.github.io/MultiCare-AI/web/study.html) · [Metrics and confusion matrices](web/survey.json)
+
+We used the CDC Behavioral Risk Factor Surveillance System public-use ASCII files from [2023](https://www.cdc.gov/brfss/annual_data/annual_2023.html) (433,323 responses) and [2024](https://www.cdc.gov/brfss/annual_data/annual_2024.html) (457,670 responses). These records support a separate survey experiment. The lab uses different features and labels, so the survey results cannot substitute for the lab’s accuracy.
+
+| 2024 survey target | Test records | Always negative | Default accuracy | Default recall | Balanced cutoff accuracy | Balanced cutoff recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Diabetes | 441,934 | 85.11% | 85.67% | 12.91% | 70.03% | 78.25% |
+| Angina or coronary heart disease | 453,092 | 93.71% | 93.74% | 1.94% | 75.01% | 78.06% |
+
+**Why the lab models stayed in place.** At the default cutoff, the heart classifier caught just 553 of 28,511 positive responses. Predicting negative for everyone already exceeds 90% accuracy. The balanced cutoff caught 22,257 positives but incorrectly flagged 106,955 negatives. Neither survey experiment demonstrates reliable 90% performance on the original tasks.
+
+- **Labels.** Keep explicit yes/no answers about diabetes (DIABETE4 codes 1 and 3) and angina or coronary heart disease (CVDCRHD4 codes 1 and 2). Exclude other answers for each respective target, including gestational-only and borderline responses for diabetes.
+- **Inputs.** Use 19 shared demographic, activity, health and disability variables. Omit both targets, diagnosis age, disease-specific treatments and heart attack history. Map unknown and refused answers to missing. Histogram gradient boosting handles missing values directly.
+- **Selection.** Split eligible 2023 responses 80/20 with stratification. Compare 7 and 31 leaves by validation ROC AUC. Compare the default 0.5 cutoff with the cutoff maximizing balanced accuracy on 2023 validation responses. Keep the entire eligible 2024 cohort separate until testing.
+- **Limits.** The survey is cross-sectional. Some inputs may reflect consequences of existing illness. These are unweighted sample comparisons of self-reported answers, without patient linkage or independent clinical confirmation. They do not measure future disease risk or population prevalence.
+- **Reproduction.** Run `python survey.py` in the project environment. It downloads both CDC archives to `~/.cache/multicare` (override with BRFSS_CACHE) and writes only aggregate metrics to `web/survey.json`. Run `python -m unittest test_survey` to check the results. CI uses the committed report and does not download raw survey data.
 
 ## Run locally
 

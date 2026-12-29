@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDC survey comparison · MultiCare AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+meter {display:block;width:100%;height:16px;margin-bottom:12px;accent-color:#116759}
+#cards p {font-size:14px}
+h2 {margin-bottom:14px}
+</style>
+<header><strong>MultiCare AI</strong><a href="../">← Prediction lab</a></header>
+<main>
+<small>CDC BRFSS &nbsp; / &nbsp; 2023 → 2024</small>
+<h1>How many cases did we catch?</h1>
+<p>These separate models classify self-reported diagnoses in a later survey year. They use different questions and labels from the prediction lab. They cannot predict future illness.</p>
+<nav aria-label="Decision threshold">
+<button value="default" aria-pressed="true">Default threshold</button>
+<button value="balanced" aria-pressed="false">Balance sensitivity and specificity</button>
+</nav>
+<div id="cards" aria-live="polite">Loading survey results…</div>
+<footer>We chose model settings and thresholds using 2023 responses only. Accuracy includes correct negative answers. Recall counts the share of positive answers found. Balanced accuracy gives both classes equal weight. These unweighted sample results do not estimate population prevalence.
+<p><a href="https://www.cdc.gov/brfss/annual_data/annual_2023.html">2023 source ↗</a> · <a href="https://www.cdc.gov/brfss/annual_data/annual_2024.html">2024 source ↗</a> · <a href="survey.json">Full results</a></p></footer>
+</main>
+<script type="module">
+const cards = document.querySelector('#cards')
+const buttons = document.querySelectorAll('nav button')
+const names = {DIABETE4:'Diabetes', CVDCRHD4:'Angina or coronary heart disease'}
+const pct = x => (100*x).toFixed(2)+'%'
+const num = x => x.toLocaleString('en-US')
+function render(data, mode) {
+  cards.replaceChildren()
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.value === mode))
+  for (const [key, row] of Object.entries(data)) {
+    const m = row[mode]
+    const [[tn,fp],[fn,tp]] = m.matrix
+    const section = document.createElement('section')
+    function add(tag, text) {
+      const element = document.createElement(tag)
+      element.textContent = text
+      section.append(element)
+      return element
+    }
+    add('small', num(row.test)+' TEST RESPONSES')
+    add('h2', names[key])
+    for (const [label,value] of [['Accuracy',m.accuracy],['Always negative',row.always_negative],
+        ['Recall',m.recall],['Specificity',m.specificity],['Balanced accuracy',m.balanced_accuracy]]) {
+      add('div', label+' · '+pct(value))
+      const meter = add('meter','')
+      meter.value = value
+      meter.setAttribute('aria-label',label)
+    }
+    add('p', 'At a threshold of '+m.threshold.toFixed(3)+', the model identified '+num(tp)+' of '+num(tp+fn)+' positive responses. It missed '+num(fn)+' and flagged '+num(fp)+' negative responses incorrectly.')
+    cards.append(section)
+  }
+}
+try {
+  const data = await (await fetch('survey.json')).json()
+  buttons.forEach(b => b.onclick = () => render(data,b.value))
+  render(data,'default')
+} catch { cards.textContent = 'Unable to load the report. Reload to retry.' }
+</script>
+</html>

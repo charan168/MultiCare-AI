@@ -16,8 +16,9 @@ jobs:
       - run: docker build -t multicare .
       - name: Smoke test container
         run: |
-          docker run -d -p 8000:8000 multicare
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS localhost:8000/health
+          docker run --name lab -d -p 8000:8000 multicare
+          curl --retry 15 --retry-all-errors --retry-delay 2 --max-time 8 -fsS http://127.0.0.1:8000/health || { docker logs lab; exit 1; }
+          set -o pipefail
           curl -fsS localhost:8000/api/v1/heart | jq '.samples[0]' | curl -fsS -H 'Content-Type: application/json' -d @- localhost:8000/api/v1/heart/predict | jq -e '.prediction != null'
       - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: python export.py

@@ -1,6 +1,6 @@
 # MultiCare AI
 
-[**Open the interactive demo**](https://charan168.github.io/MultiCare-AI/) · [Validation results](evaluation.json) · [CI and deployment](https://github.com/charan168/MultiCare-AI/actions)
+[**Open the interactive demo**](https://charan168.github.io/MultiCare-AI/) · [Flask web app](https://multicare-ai-charan168.onrender.com/) · [Validation results](evaluation.json) · [CI and deployment](https://github.com/charan168/MultiCare-AI/actions)
 
 Explore three Random Forest classifiers using diabetes, heart disease and kidney disease records. Pick a sample, run a prediction, change a field and compare. The browser demo performs inference locally. Flask serves the same interface with a JSON API. Streamlit provides a second interface for exploring the full set of complete test records.
 

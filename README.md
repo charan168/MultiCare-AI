@@ -8,6 +8,8 @@ Explore three Random Forest classifiers using diabetes, heart disease and kidney
 
 ## Results
 
+The table records the macOS run. The deployed Linux service refits the same seeded pipeline and classified one additional diabetes positive correctly (114/154 correct, 74.0% accuracy, 60.9% precision, 72.2% recall, 25 false positives and 15 false negatives). Heart and kidney confusion matrices matched. Check the running model’s matrix for the exact results in each environment.
+
 | Dataset | Train / test | CV balanced accuracy | Test accuracy | Precision | Recall | FP / FN |
 |---|---:|---:|---:|---:|---:|---:|
 | Diabetes | 614 / 154 | 76.7% | 73.4% | 60.3% | 70.4% | 25 / 16 |
